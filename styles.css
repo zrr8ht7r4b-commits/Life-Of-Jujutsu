@@ -1,0 +1,74 @@
+:root {
+  color-scheme: dark;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background: #090c14;
+  color: #eef4ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 20%, #20283a 0%, #101521 52%, #090c14 100%);
+}
+
+.game-shell {
+  width: min(100vw, 177.78vh);
+  aspect-ratio: 16 / 9;
+  max-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: #111827;
+  box-shadow: 0 0 48px #000b, 0 0 0 1px #91a4c433;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+  image-rendering: pixelated;
+}
+
+.mobile-hint {
+  display: none;
+}
+
+@media (max-aspect-ratio: 4 / 3) {
+  .game-shell {
+    width: 100vw;
+    height: 100dvh;
+    aspect-ratio: auto;
+  }
+
+  .mobile-hint {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 5px 8px;
+    color: #b7c3d6;
+    background: #0c111dd9;
+    text-align: center;
+    font-size: 10px;
+    pointer-events: none;
+  }
+}
